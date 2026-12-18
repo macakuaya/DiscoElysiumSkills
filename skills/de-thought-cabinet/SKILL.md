@@ -9,7 +9,7 @@ The Thought Cabinet stores internalized thoughts -- persistent behavioral change
 
 ## Reading Thoughts
 
-The disco-elysium extension injects all active internalized thoughts into every prompt, so no manual read is needed. Each thought's Completion Effect is an active behavioral modifier. Thoughts are merged from the global cabinet (`~/.omp/agent/disco-elysium/thoughts.md`) and the project cabinet (`.omp/disco-elysium/thoughts.md`); a project thought shadows a global one with the same name. List them anytime with `/thoughts` or the `list_thoughts` tool.
+The disco-elysium extension injects all active internalized thoughts into the conversation (once per session by default; configure with `injection` in `<agent-dir>/disco-elysium.json`), so no manual read is needed. Each thought's Completion Effect is an active behavioral modifier. Thoughts are merged across three layers, lowest to highest precedence: global (`~/.thought-cabinet/thoughts.md`), harness (`<agent-dir>/.thought-cabinet/thoughts.md`), and project (`<cwd>/.thought-cabinet/thoughts.md`); a higher layer shadows a lower one with the same name. Configure layer paths, enabled flags and read/write permissions in `<agent-dir>/disco-elysium.json`. List them anytime with `/thoughts` or the `list_thoughts` tool.
 
 ## Internalizing a New Thought
 
@@ -25,12 +25,12 @@ When the user wants to internalize a thought:
 - **Completion Effect**: The permanent behavioral change (be specific and actionable)
 ```
 
-3. Store it with `/internalize <name> | <problem> | <completion effect>` or the `internalize_thought` tool (project cabinet by default; `scope: "global"` writes the global cabinet instead)
+3. Store it with `/internalize <name> | <problem> | <completion effect>` or the `internalize_thought` tool (project cabinet by default; `scope: "harness"` or `"global"` writes another layer; read-only layers refuse writes)
 4. Confirm: *"Thought internalized. Completion effect now active."*
 
 ## Removing a Thought
 
-The user can say "forget thought [name]" or "remove from cabinet". Remove it with `/forget-thought <name>` or the `forget_thought` tool (both cabinets by default; `scope` limits to `"project"` or `"global"`).
+The user can say "forget thought [name]" or "remove from cabinet". Remove it with `/forget-thought <name>` or the `forget_thought` tool (one layer at a time by default: project, then harness, then global; `scope` limits to `"project"`, `"harness"`, or `"global"`, while `"all"` removes it from every writable cabinet).
 
 ## Example Thoughts
 
